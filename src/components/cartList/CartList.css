@@ -1,0 +1,5 @@
+.cart-item-container {
+    max-height: 70vh;
+    overflow-y: auto;
+    padding-bottom: 80px;
+}

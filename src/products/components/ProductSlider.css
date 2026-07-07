@@ -1,0 +1,34 @@
+.product-slider-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin-top: 20px;
+    padding: 0 40px;
+}
+
+
+.product-slider {
+    display: flex;
+    overflow-x: scroll;
+    scroll-behavior: smooth;
+    gap: 15px;
+    padding: 10px;
+}
+
+.slider-icon {
+    background: white;
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    cursor: pointer;
+}
+
+.slider-icon.right {
+    right: 10px;
+}
+
+.slider-icon.left {
+    left: 10px;
+}
