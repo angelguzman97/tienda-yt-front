@@ -1,11 +1,11 @@
 import { tiendaApi } from "../../api/api";
-import { AUTH_URL } from "../../api/urls"
+import { VITE_REGISTER_URL } from "../../api/urls"
 import type { AuthResponse } from "../../responses/auth.response"
 
 export const registroAction = async (nombre: string, username: string, email: string, password: string) => {
     try {
         // const BASE_URL = import.meta.env.VITE_API_URL;
-        const { data } = await tiendaApi.post<AuthResponse>(`${AUTH_URL}/auth/registrar`, {
+        const { data } = await tiendaApi.post<AuthResponse>(VITE_REGISTER_URL, {
             nombre,
             username,
             email,

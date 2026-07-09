@@ -1,10 +1,10 @@
 import { tiendaApi } from "../../api/api"
-import { AUTH_URL } from "../../api/urls"
+import { VITE_LOGIN_URL } from "../../api/urls"
 import type { AuthResponse } from "../../responses/auth.response"
 
 export const loginAction = async (username: string, password: string) => {
     try {
-        const { data } = await tiendaApi.post<AuthResponse>(`${AUTH_URL}/auth/login`, {
+        const { data } = await tiendaApi.post<AuthResponse>(VITE_LOGIN_URL, {
             username,
             password
         });

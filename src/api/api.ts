@@ -1,17 +1,14 @@
 // api.ts
 import axios from "axios";
-import { AUTH_URL } from "./urls";
 
-const tiendaApi = axios.create({
-    baseURL: AUTH_URL,
+export const tiendaApi = axios.create({
+    baseURL: import.meta.env.VITE_API_URL,
 });
 
-tiendaApi.interceptors.request.use((config)=>{
+tiendaApi.interceptors.request.use((config) => {
     const token = localStorage.getItem('token');
-    if(token){
+    if (token) {
         config.headers.Authorization = `Bearer ${token}`;
     };
-return config;
+    return config;
 });
-
-export {tiendaApi};
