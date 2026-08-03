@@ -1,4 +1,4 @@
-import type { User } from "../interfaces/user.interface";
+import type { User } from "../payloads/user.interface";
 
 export interface AuthResponse {
     user: User;

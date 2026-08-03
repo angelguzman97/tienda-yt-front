@@ -3,4 +3,5 @@ export interface User {
     nombre: string;
     username: string;
     email?: string;
+    role?: string[];
 }

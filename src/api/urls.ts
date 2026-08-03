@@ -11,4 +11,5 @@ export const VITE_API_URL = requiredEnv("VITE_API_URL");
 export const VITE_LOGIN_URL = requiredEnv("VITE_LOGIN_URL");
 export const VITE_REGISTER_URL = requiredEnv("VITE_REGISTER_URL");
 export const  VITE_USUARIO_URL = requiredEnv("VITE_USUARIO_URL");
+export const  VITE_UPDATE_USUARIO_URL = requiredEnv("VITE_UPDATE_USUARIO_URL");
 export const VITE_IMAGEN_URL = requiredEnv("VITE_IMAGEN_URL");

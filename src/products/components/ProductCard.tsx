@@ -2,7 +2,7 @@ import './ProductCard.css';
 import { Button, Card } from 'react-bootstrap';
 import { Link, useNavigate } from 'react-router-dom';
 import { useCart } from '../../components/context/CartContext';
-import type { Product } from '../../responses/product.response';
+import type { Product } from '../../interfaces/responses/product.response';
 import { formatCurrency } from '../../utils/formatCurrency';
 import { useAuth } from '../../components/context/AuthContext';
 

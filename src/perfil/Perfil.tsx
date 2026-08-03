@@ -6,99 +6,101 @@ import {
     MDBCard,
     MDBCardText,
     MDBCardBody,
-    MDBCardImage,
-    MDBBtn,
-    MDBBreadcrumb,
-    MDBBreadcrumbItem,
-    MDBProgress,
-    MDBProgressBar,
-    MDBIcon,
-    MDBListGroup,
-    MDBListGroupItem
+    MDBCardImage
 } from 'mdb-react-ui-kit';
 import { usePerfil } from '../hooks/usePerfil';
+import { Button, Form, Modal, ToastContainer } from 'react-bootstrap';
+import "./Perfil.css"
+import { useState } from 'react';
+import { CustomLoader } from '../components/custom/CustomLoader';
+import { actualizarUsuarioAction } from './actions/perfilUsuario.action';
 
 export const Perfil = () => {
 
-    const {perfil } = usePerfil();
-    console.log("Perfil: ", perfil);
-    
+    const { perfil, isLoading, error } = usePerfil();
+    const [showModal, setShowModal] = useState<boolean>(false)
+    const [nombre, setNombre] = useState<string>("");
+    const [email, setEmail] = useState<string>("");
+    const [telefono, setTelefono] = useState<string>("");
+    const [pais, setPais] = useState<string>("");
+
+    if (isLoading) {
+        return <CustomLoader />
+    }
+    if (error) {
+        return <div>{error}</div>
+    }
+
+    if (!perfil) {
+        return null;
+    }
+
+    const handleClose = () => {
+        setShowModal((prev) => !prev)
+    }
+
+    const handleUpdate = async () => {
+        await actualizarUsuarioAction({
+            nombre: nombre,
+            email: email,
+            telefono: telefono,
+            pais: pais
+        });
+
+        setShowModal(false);
+        window.location.reload();
+    }
+
 
     return (
-        <section style={{ backgroundColor: '#eee' }}>
+        <section>
+            <ToastContainer /> {/*// Para notificaciones */}
             <MDBContainer className="py-5">
-                <MDBRow>
-                    <MDBCol>
-                        <MDBBreadcrumb className="bg-light rounded-3 p-3 mb-4">
-                            <MDBBreadcrumbItem>
-                                <a href='#'>Home</a>
-                            </MDBBreadcrumbItem>
-                            <MDBBreadcrumbItem>
-                                <a href="#">User</a>
-                            </MDBBreadcrumbItem>
-                            <MDBBreadcrumbItem active>User Profile</MDBBreadcrumbItem>
-                        </MDBBreadcrumb>
-                    </MDBCol>
-                </MDBRow>
-
                 <MDBRow>
                     <MDBCol lg="4">
                         <MDBCard className="mb-4">
                             <MDBCardBody className="text-center">
-                                <MDBCardImage
-                                    src="https://mdbcdn.b-cdn.net/img/Photos/new-templates/bootstrap-chat/ava3.webp"
-                                    alt="avatar"
-                                    className="rounded-circle"
-                                    style={{ width: '150px' }}
-                                    fluid />
-                                <p className="text-muted mb-1">Full Stack Developer</p>
-                                <p className="text-muted mb-4">Bay Area, San Francisco, CA</p>
-                                <div className="d-flex justify-content-center mb-2">
-                                    <MDBBtn>Follow</MDBBtn>
-                                    <MDBBtn outline className="ms-1">Message</MDBBtn>
-                                </div>
-                            </MDBCardBody>
-                        </MDBCard>
+                                <div className='position-relative d-inline-block profile-image-container'>
 
-                        <MDBCard className="mb-4 mb-lg-0">
-                            <MDBCardBody className="p-0">
-                                <MDBListGroup flush className="rounded-3">
-                                    <MDBListGroupItem className="d-flex justify-content-between align-items-center p-3">
-                                        <MDBIcon fas icon="globe fa-lg text-warning" />
-                                        <MDBCardText>https://mdbootstrap.com</MDBCardText>
-                                    </MDBListGroupItem>
-                                    <MDBListGroupItem className="d-flex justify-content-between align-items-center p-3">
-                                        <MDBIcon fab icon="github fa-lg" style={{ color: '#333333' }} />
-                                        <MDBCardText>mdbootstrap</MDBCardText>
-                                    </MDBListGroupItem>
-                                    <MDBListGroupItem className="d-flex justify-content-between align-items-center p-3">
-                                        <MDBIcon fab icon="twitter fa-lg" style={{ color: '#55acee' }} />
-                                        <MDBCardText>@mdbootstrap</MDBCardText>
-                                    </MDBListGroupItem>
-                                    <MDBListGroupItem className="d-flex justify-content-between align-items-center p-3">
-                                        <MDBIcon fab icon="instagram fa-lg" style={{ color: '#ac2bac' }} />
-                                        <MDBCardText>mdbootstrap</MDBCardText>
-                                    </MDBListGroupItem>
-                                    <MDBListGroupItem className="d-flex justify-content-between align-items-center p-3">
-                                        <MDBIcon fab icon="facebook fa-lg" style={{ color: '#3b5998' }} />
-                                        <MDBCardText>mdbootstrap</MDBCardText>
-                                    </MDBListGroupItem>
-                                </MDBListGroup>
+                                    <MDBCardImage
+                                        src={perfil?.imagenUrl ? perfil.imagenUrl : "https://mdbcdn.b-cdn.net/img/Photos/new-templates/bootstrap-chat/ava3.webp"}
+                                        alt="avatar"
+                                        className="profile-avatar-image"
+                                        fluid />
+                                    {/* Icono de camapra para subir una nueva imagen */}
+                                    <div className="profile-camera-icon">
+                                        <label htmlFor='file-upload' className='profile-camera-label'>
+                                            <i className='fa fa-user text-white' />
+                                        </label>
+                                    </div>
+                                    {/* Input para una nueva imagen */}
+                                    <Form.Control
+                                        id='file-upload'
+                                        type='file'
+                                        onChange={() => { }}
+                                        className="profile-file-input"
+                                        accept='image/*'
+                                    />
+                                </div>
+                                <p className="text-muted mb-1 mt-3">@{perfil?.username}</p>
+                                <p className="text-muted mb-1 mt-3">Usuario</p>
                             </MDBCardBody>
                         </MDBCard>
                     </MDBCol>
+
                     <MDBCol lg="8">
                         <MDBCard className="mb-4">
                             <MDBCardBody>
                                 <MDBRow>
                                     <MDBCol sm="3">
-                                        <MDBCardText>Full Name</MDBCardText>
+                                        <MDBCardText>Nombre</MDBCardText>
                                     </MDBCol>
                                     <MDBCol sm="9">
-                                        <MDBCardText className="text-muted">{perfil?.nombre}</MDBCardText>
+                                        <MDBCardText className="text-muted">{perfil?.nombre || "No especificado"}</MDBCardText>
                                     </MDBCol>
                                 </MDBRow>
                                 <hr />
+
                                 <MDBRow>
                                     <MDBCol sm="3">
                                         <MDBCardText>Email</MDBCardText>
@@ -108,94 +110,95 @@ export const Perfil = () => {
                                     </MDBCol>
                                 </MDBRow>
                                 <hr />
+
                                 <MDBRow>
-                                    <MDBCol sm="3">
-                                        <MDBCardText>Mobile</MDBCardText>
+                                    <MDBCol sm="4">
+                                        <MDBCardText>Teléfono</MDBCardText>
                                     </MDBCol>
                                     <MDBCol sm="9">
-                                        <MDBCardText className="text-muted">{perfil?.telefono}</MDBCardText>
+                                        <MDBCardText className="text-muted">{perfil?.telefono || "No especificado"}</MDBCardText>
                                     </MDBCol>
                                 </MDBRow>
                                 <hr />
+
                                 <MDBRow>
                                     <MDBCol sm="3">
-                                        <MDBCardText>Address</MDBCardText>
+                                        <MDBCardText>País</MDBCardText>
                                     </MDBCol>
                                     <MDBCol sm="9">
-                                        <MDBCardText className="text-muted">{perfil?.pais}</MDBCardText>
+                                        <MDBCardText className="text-muted">{perfil?.pais || "No especificado"}</MDBCardText>
                                     </MDBCol>
                                 </MDBRow>
+                                <hr />
+                                <Button variant='primary' onClick={() => {
+                                    setShowModal(true);
+                                    setNombre(perfil.nombre);
+                                    setEmail(perfil.email);
+                                    setTelefono(perfil.telefono);
+                                    setPais(perfil.pais);
+                                }}>Editar</Button>
                             </MDBCardBody>
                         </MDBCard>
-
-                        <MDBRow>
-                            <MDBCol md="6">
-                                <MDBCard className="mb-4 mb-md-0">
-                                    <MDBCardBody>
-                                        <MDBCardText className="mb-4"><span className="text-primary font-italic me-1">assigment</span> Project Status</MDBCardText>
-                                        <MDBCardText className="mb-1" style={{ fontSize: '.77rem' }}>Web Design</MDBCardText>
-                                        <MDBProgress className="rounded">
-                                            <MDBProgressBar width={80} valuemin={0} valuemax={100} />
-                                        </MDBProgress>
-
-                                        <MDBCardText className="mt-4 mb-1" style={{ fontSize: '.77rem' }}>Website Markup</MDBCardText>
-                                        <MDBProgress className="rounded">
-                                            <MDBProgressBar width={72} valuemin={0} valuemax={100} />
-                                        </MDBProgress>
-
-                                        <MDBCardText className="mt-4 mb-1" style={{ fontSize: '.77rem' }}>One Page</MDBCardText>
-                                        <MDBProgress className="rounded">
-                                            <MDBProgressBar width={89} valuemin={0} valuemax={100} />
-                                        </MDBProgress>
-
-                                        <MDBCardText className="mt-4 mb-1" style={{ fontSize: '.77rem' }}>Mobile Template</MDBCardText>
-                                        <MDBProgress className="rounded">
-                                            <MDBProgressBar width={55} valuemin={0} valuemax={100} />
-                                        </MDBProgress>
-
-                                        <MDBCardText className="mt-4 mb-1" style={{ fontSize: '.77rem' }}>Backend API</MDBCardText>
-                                        <MDBProgress className="rounded">
-                                            <MDBProgressBar width={66} valuemin={0} valuemax={100} />
-                                        </MDBProgress>
-                                    </MDBCardBody>
-                                </MDBCard>
-                            </MDBCol>
-
-                            <MDBCol md="6">
-                                <MDBCard className="mb-4 mb-md-0">
-                                    <MDBCardBody>
-                                        <MDBCardText className="mb-4"><span className="text-primary font-italic me-1">assigment</span> Project Status</MDBCardText>
-                                        <MDBCardText className="mb-1" style={{ fontSize: '.77rem' }}>Web Design</MDBCardText>
-                                        <MDBProgress className="rounded">
-                                            <MDBProgressBar width={80} valuemin={0} valuemax={100} />
-                                        </MDBProgress>
-
-                                        <MDBCardText className="mt-4 mb-1" style={{ fontSize: '.77rem' }}>Website Markup</MDBCardText>
-                                        <MDBProgress className="rounded">
-                                            <MDBProgressBar width={72} valuemin={0} valuemax={100} />
-                                        </MDBProgress>
-
-                                        <MDBCardText className="mt-4 mb-1" style={{ fontSize: '.77rem' }}>One Page</MDBCardText>
-                                        <MDBProgress className="rounded">
-                                            <MDBProgressBar width={89} valuemin={0} valuemax={100} />
-                                        </MDBProgress>
-
-                                        <MDBCardText className="mt-4 mb-1" style={{ fontSize: '.77rem' }}>Mobile Template</MDBCardText>
-                                        <MDBProgress className="rounded">
-                                            <MDBProgressBar width={55} valuemin={0} valuemax={100} />
-                                        </MDBProgress>
-
-                                        <MDBCardText className="mt-4 mb-1" style={{ fontSize: '.77rem' }}>Backend API</MDBCardText>
-                                        <MDBProgress className="rounded">
-                                            <MDBProgressBar width={66} valuemin={0} valuemax={100} />
-                                        </MDBProgress>
-                                    </MDBCardBody>
-                                </MDBCard>
-                            </MDBCol>
-                        </MDBRow>
                     </MDBCol>
                 </MDBRow>
             </MDBContainer>
+
+            <Modal show={showModal} onHide={handleClose}>
+                <Modal.Header closeButton>
+                    <Modal.Title>Editar Perfil</Modal.Title>
+                </Modal.Header>
+                <Modal.Body>
+                    <Form.Group className='mb-3'>
+                        <Form.Label>Nombre</Form.Label>
+                        <Form.Control
+                            type='text'
+                            name='nombre'
+                            value={nombre}
+                            onChange={(e: any) => setNombre(e.target.value)}
+                            required
+                        />
+                    </Form.Group>
+
+                    <Form.Group className='mb-3'>
+                        <Form.Label>Email</Form.Label>
+                        <Form.Control
+                            type='email'
+                            name='email'
+                            value={email}
+                            onChange={(e: any) => setEmail(e.target.value)}
+                            required
+                        />
+                    </Form.Group>
+
+                    <Form.Group className='mb-3'>
+                        <Form.Label>Teléfono</Form.Label>
+                        <Form.Control
+                            type='text'
+                            name='telefono'
+                            value={telefono}
+                            onChange={(e: any) => setTelefono(e.target.value)}
+                            required
+                        />
+                    </Form.Group>
+
+                    <Form.Group className='mb-3'>
+                        <Form.Label>País</Form.Label>
+                        <Form.Control
+                            type='text'
+                            name='pais'
+                            value={pais}
+                            onChange={(e: any) => setPais(e.target.value)}
+                            required
+                        />
+                    </Form.Group>
+
+                    <Button variant='primary' onClick={handleUpdate}>
+                        Guardar
+                    </Button>
+
+                </Modal.Body>
+
+            </Modal>
         </section>
     );
 }

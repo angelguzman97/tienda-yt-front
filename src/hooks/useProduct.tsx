@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import type { Product } from "../responses/product.response"
+import type { Product } from "../interfaces/responses/product.response"
 import { getProductByIdAction } from "../products/actions/get-product-by-id.action";
 
 export const useProduct = (id: string) => {

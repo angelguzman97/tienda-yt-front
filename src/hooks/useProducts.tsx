@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { getProductsActions } from "../products/actions/get-products.action";
-import type { Product } from "../responses/product.response";
+import type { Product } from "../interfaces/responses/product.response";
 
 export const useProducts = () => {
     const [productos, setProductos] = useState<Product[]>();

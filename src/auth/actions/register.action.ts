@@ -1,6 +1,6 @@
 import { tiendaApi } from "../../api/api";
 import { VITE_REGISTER_URL } from "../../api/urls"
-import type { AuthResponse } from "../../responses/auth.response"
+import type { AuthResponse } from "../../interfaces/responses/auth.response"
 
 export const registroAction = async (nombre: string, username: string, email: string, password: string) => {
     try {

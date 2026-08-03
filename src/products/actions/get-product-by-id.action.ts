@@ -1,5 +1,5 @@
 import { tiendaApi } from "../../api/api"
-import type { Product } from "../../responses/product.response"
+import type { Product } from "../../interfaces/responses/product.response"
 
 export const getProductByIdAction = async (id: string): Promise<Product> => {
     if (!id) throw new Error('Id is required');

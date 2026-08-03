@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState, type PropsWithChildren } from "react";
-import type { CartItem, Product } from "../../responses/product.response";
+import type { CartItem, Product } from "../../interfaces/responses/product.response";
 
 
 interface CartContextProps {

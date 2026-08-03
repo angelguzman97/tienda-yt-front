@@ -1,5 +1,5 @@
 import { tiendaApi } from "../../api/api"
-import type { Product } from "../../responses/product.response"
+import type { Product } from "../../interfaces/responses/product.response"
 
 export const getProductsActions = async (): Promise<Product[]> => {
     const { data } = await tiendaApi.get<Product[]>('/productos');

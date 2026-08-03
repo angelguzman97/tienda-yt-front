@@ -1,6 +1,6 @@
 
 import { MdChevronLeft, MdChevronRight } from "react-icons/md";
-import type { Product } from "../../responses/product.response";
+import type { Product } from "../../interfaces/responses/product.response";
 import { ProductCard } from "./ProductCard";
 import { useRef } from "react";
 import './ProductSlider.css';

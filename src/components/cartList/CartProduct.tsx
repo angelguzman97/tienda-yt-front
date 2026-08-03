@@ -1,5 +1,5 @@
 import { Button, Card, Col, Row } from "react-bootstrap";
-import type { CartItem, } from "../../responses/product.response"
+import type { CartItem, } from "../../interfaces/responses/product.response"
 import { useCart } from "../context/CartContext";
 import { formatCurrency } from "../../utils/formatCurrency";
 import { useState } from "react";

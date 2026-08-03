@@ -9,7 +9,7 @@ import './miNavBar.css';
 import { useCart } from '../context/CartContext';
 import { CartList } from '../cartList/CartList';
 import { formatCurrency } from '../../utils/formatCurrency';
-import type { Product } from '../../responses/product.response';
+import type { Product } from '../../interfaces/responses/product.response';
 import { useProducts } from '../../hooks/useProducts';
 
 export const NavBar = () => {
@@ -75,7 +75,7 @@ export const NavBar = () => {
         <Nav className='d-flex align-items-center'>
           <img src={logo} alt="logo tienda" className='imagen-logo' />
 
-          <Navbar.Brand className='ms-3' href="/home">Tienda</Navbar.Brand>
+          <Navbar.Brand className='ms-3' as={Link} to="/">Tienda</Navbar.Brand>
           <div className='search-container'>
             <Form className='d-flex'>
               <Form.Control type='search'
@@ -143,7 +143,7 @@ export const NavBar = () => {
             </Nav.Link>
             {user ? (
               <NavDropdown title={`${user?.username}`} id="basic-nav-dropdown">
-                <NavDropdown.Item onClick={() => navigate("/perfil")}>Perfil</NavDropdown.Item>
+                <NavDropdown.Item as={Link} to={'/perfil'}>Perfil</NavDropdown.Item>
                 <NavDropdown.Item href="#action/3.2">Ayuda</NavDropdown.Item>
                 <NavDropdown.Item href="#action/3.3">Something</NavDropdown.Item>
                 <NavDropdown.Divider />
@@ -152,7 +152,7 @@ export const NavBar = () => {
                 </NavDropdown.Item>
               </NavDropdown>
             ) : (
-              <Nav.Link href='/login'>
+              <Nav.Link as={Link} to='/login'>
                 Iniciar sesión
               </Nav.Link>
             )

@@ -10,7 +10,7 @@ export const Login = () => {
   const [error, setError] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
   const navigate = useNavigate();
-  const { login } = useAuth();
+  const { checkAuthStatus } = useAuth();
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -23,12 +23,10 @@ export const Login = () => {
       if (response.authStatus === 'LOGIN_SUCCESS') {
         setSuccessMessage("Inicio de sesión éxitosa");
 
-        login({
-          username: username,
-          nombre: username
-        });
+        await checkAuthStatus();
+        
+        navigate("/");
 
-        setTimeout(() => { navigate('/home') }, 1000);
         return;
       } else {
 
