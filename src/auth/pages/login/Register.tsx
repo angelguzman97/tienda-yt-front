@@ -1,11 +1,11 @@
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom"
 import { registroAction } from "../../actions/register.action";
+import { useAlert } from "../../../components/alerts/AlertContext";
 
 export const Register = () => {
 
-    const [error, setError] = useState("");
-    const [successMessage, setSuccessMessage] = useState("");
+    const { showSuccess, showError } = useAlert();
     const navigate = useNavigate();
 
     const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
@@ -18,31 +18,28 @@ export const Register = () => {
         const password = formData.get('password') as string;
         const confirmPassword = formData.get('confirmPassword') as string;
         if (password !== confirmPassword) {
-            setError("Las contraseñas no coinciden");
+            showError("Las contraseñas no coinciden");
             return;
         }
         try {
             const response = await registroAction(nombre, username, email, password);
             if (response.authStatus === 'USER_CREATED_SUCCESSFULLY') {
-                setSuccessMessage(response.message);
+                showSuccess(response.message);
 
                 setTimeout(() => { navigate('/login') }, 4000);
                 return;
             } else {
 
-                setError(response.message || "No se pudo completar el registro");
+                showError(response.message || "No se pudo completar el registro");
             }
         } catch (err: any) {
-            setSuccessMessage("");
             if (err.response?.data?.message) {
-                setError(err.response.data.message);
+                showError(err.response.data.message);
             } else if (err.response?.data?.authStatus === "USER_NOT_CREATED") {
-                setError("No se pudo crear el usuario. Por favor, intente nuevamente");
+                showError("No se pudo crear el usuario. Por favor, intente nuevamente");
             }
             console.error("Error: ", err);
         }
-
-        console.log(successMessage);
 
 
     }
@@ -51,16 +48,9 @@ export const Register = () => {
         <div className="card">
             <form action="" onSubmit={handleSubmit}>
                 <h2 className="text">Crear cuenta</h2>
-
-                {error && (
-                    <div className="alert alert-danger" role="alert">{error}</div>
-                )}
-                {successMessage && (
-                    <div className="alert alert-success" role="alert">{successMessage}</div>
-                )}
                 <div>
                     <label htmlFor="nombre" className="form-label">Nombre</label>
-                    <input type="text" className="form-control" name="nombre" id="nombre" required/>
+                    <input type="text" className="form-control" name="nombre" id="nombre" required />
                 </div>
                 <div>
                     <label htmlFor="username" className="form-label">Username</label>

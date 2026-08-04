@@ -63,24 +63,20 @@ export const AuthProvider = ({ children }: PropsWithChildren) => {
         setAuthStatus('not-authenticated');
         localStorage.removeItem('user');
         localStorage.removeItem('token');
+        window.location.replace('/login');
     };
 
     const checkAuthStatus = async () => {
         const token = localStorage.getItem("token");
 
-        console.log("Token:", token);
-
         if (!token) {
-            setAuthStatus("not-authenticated");
+            setUser(null);
+            setAuthStatus('not-authenticated');
             return false;
         }
 
         try {
-            console.log("Consultando perfil...");
-
             const perfil = await getPerfilUsuarioService();
-
-            console.log("Perfil:", perfil);
 
             setAuthenticatedUser({
                 id: perfil.id.toString(),
@@ -89,12 +85,8 @@ export const AuthProvider = ({ children }: PropsWithChildren) => {
                 email: perfil.email,
             });
 
-            console.log("Authenticated");
-
             return true;
         } catch (error) {
-            console.error("Error checkAuthStatus", error);
-
             logout();
 
             return false;

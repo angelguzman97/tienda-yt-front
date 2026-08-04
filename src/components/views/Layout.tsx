@@ -5,7 +5,7 @@ export const Layout = () => {
     return (
         <>
             <NavBar />
-            <div className="container mt-4">
+            <div className="container" style={{margin: 140, alignContent: 'center'}}>
                 <Outlet />
             </div>
         </>

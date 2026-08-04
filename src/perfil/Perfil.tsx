@@ -9,15 +9,17 @@ import {
     MDBCardImage
 } from 'mdb-react-ui-kit';
 import { usePerfil } from '../hooks/usePerfil';
-import { Button, Form, Modal, ToastContainer } from 'react-bootstrap';
+import { Button, Form, Modal } from 'react-bootstrap';
 import "./Perfil.css"
 import { useState } from 'react';
 import { CustomLoader } from '../components/custom/CustomLoader';
 import { actualizarUsuarioAction } from './actions/perfilUsuario.action';
+import { useAlert } from '../components/alerts/AlertContext';
 
 export const Perfil = () => {
 
-    const { perfil, isLoading, error } = usePerfil();
+    const { perfil, refetch, isLoading, error } = usePerfil();
+    const { showSuccess, showError } = useAlert();
     const [showModal, setShowModal] = useState<boolean>(false)
     const [nombre, setNombre] = useState<string>("");
     const [email, setEmail] = useState<string>("");
@@ -35,26 +37,34 @@ export const Perfil = () => {
         return null;
     }
 
+    // Cierra modal
     const handleClose = () => {
         setShowModal((prev) => !prev)
     }
 
+    // Actualiza perfil
     const handleUpdate = async () => {
-        await actualizarUsuarioAction({
-            nombre: nombre,
-            email: email,
-            telefono: telefono,
-            pais: pais
-        });
+        try {
 
-        setShowModal(false);
-        window.location.reload();
+            await actualizarUsuarioAction({
+                nombre: nombre,
+                email: email,
+                telefono: telefono,
+                pais: pais
+            });
+
+            await refetch(); // Refresca la informacion de perfil
+
+            setShowModal(false);
+            showSuccess("Actualizado correctamente");
+        } catch (error: any) {
+            showError(error)
+        }
     }
 
 
     return (
         <section>
-            <ToastContainer /> {/*// Para notificaciones */}
             <MDBContainer className="py-5">
                 <MDBRow>
                     <MDBCol lg="4">

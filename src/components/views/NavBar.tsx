@@ -70,7 +70,7 @@ export const NavBar = () => {
   }
 
   return (
-    <Navbar expand="lg" className="color-navbar fixed-top">
+    <Navbar expand="lg" className="color-navbar fixed-top" >
       <Container>
         <Nav className='d-flex align-items-center'>
           <img src={logo} alt="logo tienda" className='imagen-logo' />

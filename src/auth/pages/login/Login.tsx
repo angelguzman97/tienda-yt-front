@@ -1,16 +1,17 @@
 
 import { Link, useNavigate } from 'react-router-dom';
 import './login.css';
-import { useState, type FormEvent } from 'react';
+import { type FormEvent } from 'react';
 import { loginAction } from '../../actions/login.action';
 import { useAuth } from '../../../components/context/AuthContext';
+import { useAlert } from '../../../components/alerts/AlertContext';
 
 export const Login = () => {
 
-  const [error, setError] = useState("");
-  const [successMessage, setSuccessMessage] = useState("");
+  // const [error, setError] = useState("");
   const navigate = useNavigate();
   const { checkAuthStatus } = useAuth();
+  const { showSuccess, showError } = useAlert();
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -21,23 +22,22 @@ export const Login = () => {
     try {
       const response = await loginAction(username, password);
       if (response.authStatus === 'LOGIN_SUCCESS') {
-        setSuccessMessage("Inicio de sesión éxitosa");
+        showSuccess("Inicio de sesión éxitosa");
 
         await checkAuthStatus();
-        
+
         navigate("/");
 
         return;
       } else {
 
-        setError(response.message || "No se pudo entrar");
+        showError(response.message || "No se pudo entrar");
       }
     } catch (err: any) {
-      setSuccessMessage("");
       if (err.response?.data?.message) {
-        setError(err.response.data.message);
+        showError(err.response.data.message);
       } else if (err.response?.data?.authStatus === "LOGIN_FAILED") {
-        setError("Error al ingresar. Por favor, intente más tarde");
+        showError("Error al ingresar. Por favor, intente más tarde");
       }
       console.error("Error: ", err);
     }
@@ -48,12 +48,12 @@ export const Login = () => {
       <div className="card">
         <form action="" onSubmit={handleSubmit}>
           <h2 className="text">Inicio de sesión</h2>
-          {error && !successMessage && (
+          {/* {error && !successMessage && (
             <div className="alert alert-danger" role="alert">{error}</div>
           )}
           {successMessage && !error && (
             <div className="alert alert-success">{successMessage}</div>
-          )}
+          )} */}
           <div className="mb-3">
             <label htmlFor="exampleInputUsername" className="form-label">username </label>
             <input type="text" className="form-control" id="username" name="username" aria-description='userHelp' />

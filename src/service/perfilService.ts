@@ -12,12 +12,8 @@ export const getPerfilUsuarioService = async () => {
     };
 }
 
-export const updatePerfilService = async (perfilPayload: PerfilPayload, token: string) => {
-    const { data } = await tiendaApi.post<PerfilResponse>(VITE_UPDATE_USUARIO_URL, perfilPayload, {
-        headers: {
-            Authorization: `Bearer ${token}`
-        }
-    });
+export const updatePerfilService = async (perfilPayload: PerfilPayload) => {
+    const { data } = await tiendaApi.post<PerfilResponse>(VITE_UPDATE_USUARIO_URL, perfilPayload);
 
     return {
         ...data,

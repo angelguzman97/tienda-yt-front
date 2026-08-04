@@ -12,3 +12,18 @@ tiendaApi.interceptors.request.use((config) => {
     };
     return config;
 });
+
+// Para cuando caduque la sesion
+tiendaApi.interceptors.response.use(
+    response => response,
+    error => {
+        if (error.response.status === 401) {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+
+            window.location.replace('/login');
+        }
+        return Promise.reject(error);
+    }
+);
+

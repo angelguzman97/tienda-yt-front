@@ -53,12 +53,18 @@ export const appRouter = createBrowserRouter([
         ]
     },
     {
-        path: '/perfil',
+        path: '/',
         element: (
             <AuthenticatedRoute>
-                <Perfil />
+                <Layout />
             </AuthenticatedRoute>
-        )
+        ),
+        children: [
+            {
+                path: '/perfil',
+                element: <Perfil />
+            }
+        ]
     },
 
     {

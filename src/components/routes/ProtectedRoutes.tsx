@@ -14,15 +14,11 @@ export const AuthenticatedRoute = ({ children }: PropsWithChildren) => {
 
 export const NotAuthenticatedRoute = ({ children }: PropsWithChildren) => {
     const { authStatus } = useAuth();
-    console.log("NotAuthenticatedRoute:", authStatus);
     if (authStatus === 'checking') return <CustomLoader />;
 
     if (authStatus === 'authenticated') {
         return <Navigate to={'/'} replace />
     }
-
-    console.log("Renderizando AuthLayout");
-
     return children;
 };
 

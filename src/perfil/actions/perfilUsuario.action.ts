@@ -9,8 +9,6 @@ export const getPerfilUsuarioAction = async (): Promise<PerfilResponse> => {
 
 export const actualizarUsuarioAction = async (perfilPayload: PerfilPayload) => {
 
-    const token = localStorage.getItem('token');
-
-    return await updatePerfilService(perfilPayload, token || "");
+    return await updatePerfilService(perfilPayload);
 
 }
