@@ -13,8 +13,9 @@ import { Button, Form, Modal } from 'react-bootstrap';
 import "./Perfil.css"
 import { useState } from 'react';
 import { CustomLoader } from '../components/custom/CustomLoader';
-import { actualizarUsuarioAction } from './actions/perfilUsuario.action';
+import { actualizarImagenPerfilAction, actualizarUsuarioAction } from './actions/perfilUsuario.action';
 import { useAlert } from '../components/alerts/AlertContext';
+import { FaCamera } from 'react-icons/fa';
 
 export const Perfil = () => {
 
@@ -60,6 +61,25 @@ export const Perfil = () => {
         } catch (error: any) {
             showError(error)
         }
+    };
+
+    const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+        if (!e.target.files) {
+            return;
+        }
+        const file = e.target.files[0];
+
+        try {
+            await actualizarImagenPerfilAction(file);
+
+            await refetch();
+
+            showSuccess("Foto actualizado correctamente");
+
+        } catch (error: any) {
+            showError(error.response.data.message ?? "No se pudo actualizar imagen");
+        }
+
     }
 
 
@@ -80,14 +100,14 @@ export const Perfil = () => {
                                     {/* Icono de camapra para subir una nueva imagen */}
                                     <div className="profile-camera-icon">
                                         <label htmlFor='file-upload' className='profile-camera-label'>
-                                            <i className='fa fa-user text-white' />
+                                            <FaCamera />
                                         </label>
                                     </div>
                                     {/* Input para una nueva imagen */}
                                     <Form.Control
                                         id='file-upload'
-                                        type='file'
-                                        onChange={() => { }}
+                                        type="file"
+                                        onChange={handleImageUpload}
                                         className="profile-file-input"
                                         accept='image/*'
                                     />

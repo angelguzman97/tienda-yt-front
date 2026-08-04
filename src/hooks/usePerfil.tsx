@@ -18,7 +18,7 @@ export const usePerfil = () => {
 
         try {
             const data = await getPerfilUsuarioAction();
-            setPerfil(data);
+            setPerfil({ ...data, imagenUrl: data.imagenUrl });
         } catch (error) {
             setError("No se pudo cargar perfil");
         } finally {
