@@ -100,7 +100,7 @@ export const Perfil = () => {
                                     {/* Icono de camapra para subir una nueva imagen */}
                                     <div className="profile-camera-icon">
                                         <label htmlFor='file-upload' className='profile-camera-label'>
-                                            <FaCamera />
+                                            <FaCamera color='white' />
                                         </label>
                                     </div>
                                     {/* Input para una nueva imagen */}
